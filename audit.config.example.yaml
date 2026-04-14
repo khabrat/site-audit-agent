@@ -1,0 +1,40 @@
+# Site Audit Agent — example configuration
+# Copy to audit.config.yaml and customize
+
+source:
+  type: url                      # 'url' for live site, 'local' for local project
+  url: https://example.com       # target URL (for type: url)
+  # localPath: ./dist            # project build path (for type: local)
+  # localServePort: 3000         # dev server port (for type: local)
+
+crawl:
+  maxPages: 50                   # max pages to analyze
+  maxDepth: 3                    # max link depth from start URL
+  respectRobots: true            # obey robots.txt rules
+  excludePatterns:
+    - '/admin/*'
+    - '/api/*'
+    - '/wp-json/*'
+    - '*.pdf'
+  includePatterns: []            # if set, only crawl matching paths
+
+site:
+  type: landing                  # landing | blog | saas | docs | ecommerce | corporate
+  locale: en                     # primary site language
+  brand: ''                      # brand name for consistency checks
+
+checks:
+  technicalSeo: true
+  metaContent: true
+  layoutSemantics: true
+  structuredData: true
+  contentQuality: true
+  geoAi: true
+  performance: true
+  trustLegal: true
+
+output:
+  dir: ./audit-output
+  formats:
+    - json
+    - markdown

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+audit-output/
+*.log
+.env
+.DS_Store
+Thumbs.db
